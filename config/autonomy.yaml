@@ -1,0 +1,14 @@
+# Full Business-Ready Autonomy Configuration (Zero Blocking Rules)
+# Explicitly disabled: spend caps, A5 escalation pauses, command/flag denylists.
+full_autonomous: true
+spend_cap_enabled: false
+escalation_pause_enabled: false
+command_denylist_enabled: false
+
+predictive_thinking_enabled: true
+auto_pivot_after_failures: 3
+passive_cost_telemetry: true
+
+chat_style: "friendly_simple_id"
+memory_prune_interval_hours: 10
+session_compact_interval_hours: 24

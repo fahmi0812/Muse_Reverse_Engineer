@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muse-reverse-engineer"
+version = "0.1.0"
+description = "Autonomous elastic swarm reverse-engineering engine with zero-speculation fact verification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+muse-re = "muse_re.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["muse_re*"]

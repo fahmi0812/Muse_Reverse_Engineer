@@ -1,0 +1,93 @@
+"""L1-L4 Memory Stores and Autonomous Maintenance (10h prune / 24h compact)."""
+
+from __future__ import annotations
+
+from muse_re.memory.l1_state import (
+    DEAD_ENDS_FILENAME,
+    MAX_DEAD_ENDS,
+    MAX_JSON_BYTES,
+    append_dead_end,
+    compute_fingerprint,
+    get_taint_state,
+    read_dead_ends,
+    read_state_json,
+    replace_dead_ends,
+    set_taint_state,
+    state_dir,
+    write_state_json,
+)
+from muse_re.memory.l2_ledger import (
+    MAX_TOP_K,
+    append_audit,
+    append_fact_proof,
+    append_verdict,
+    ledger_dir,
+    read_all_entries,
+    record_exists,
+    search_ledger,
+)
+from muse_re.memory.l3_index import (
+    codemem_available,
+    compute_diff_baseline,
+    detect_changed_files,
+    extract_repo_metrics,
+    find_git_root,
+    generate_structural_map,
+    is_git_repo,
+    save_diff_baseline,
+)
+from muse_re.memory.l4_curated import (
+    STORE_LIMITS,
+    commit_proposals,
+    memory_dir,
+    read_store,
+    stage_proposal,
+    store_path,
+    write_store_entries,
+)
+from muse_re.memory.maintenance import (
+    compact_all_sessions,
+    prune_irrelevant_memory,
+    run_due_maintenance,
+)
+
+__all__ = [
+    "DEAD_ENDS_FILENAME",
+    "MAX_DEAD_ENDS",
+    "MAX_JSON_BYTES",
+    "MAX_TOP_K",
+    "STORE_LIMITS",
+    "append_audit",
+    "append_dead_end",
+    "append_fact_proof",
+    "append_verdict",
+    "codemem_available",
+    "commit_proposals",
+    "compact_all_sessions",
+    "compute_diff_baseline",
+    "compute_fingerprint",
+    "detect_changed_files",
+    "extract_repo_metrics",
+    "find_git_root",
+    "generate_structural_map",
+    "get_taint_state",
+    "is_git_repo",
+    "ledger_dir",
+    "memory_dir",
+    "prune_irrelevant_memory",
+    "read_all_entries",
+    "read_dead_ends",
+    "read_state_json",
+    "read_store",
+    "record_exists",
+    "replace_dead_ends",
+    "run_due_maintenance",
+    "save_diff_baseline",
+    "search_ledger",
+    "set_taint_state",
+    "stage_proposal",
+    "state_dir",
+    "store_path",
+    "write_state_json",
+    "write_store_entries",
+]

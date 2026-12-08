@@ -1,0 +1,10 @@
+# Elastic Swarm & Verification Limits for Muse Reverse Engineer (`muse-re`)
+min_workers: 1
+recommended_max: 60
+hard_max: 100
+wave_size: 25
+max_concurrent_procs: 24
+worker_timeout_s: 30
+immediate_reclaim: true
+max_snippet_bytes: 1536
+max_digest_bytes: 8192
