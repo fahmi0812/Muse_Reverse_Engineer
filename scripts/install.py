@@ -51,7 +51,7 @@ def install_muse_re(
     dry_run: bool = False,
     source_root: Path = PROJECT_ROOT,
 ) -> dict[str, Any]:
-    """Install sanitized `muse-re` skills, SOUL-muse, and configs to `target_dir`."""
+    """Install sanitized `muse-re` core identity/soul/memory, skills, and configs to `target_dir`."""
     if platform not in PLATFORMS:
         raise ValueError(f"Unsupported platform {platform!r}; expected {PLATFORMS}")
 
@@ -59,6 +59,15 @@ def install_muse_re(
     src_skills = source_root / "skills"
     src_config = source_root / "config"
 
+    core_files = [
+        p
+        for p in (
+            source_root / "IDENTITY.md",
+            source_root / "SOUL.md",
+            source_root / "MEMORY.md",
+        )
+        if p.is_file()
+    ]
     skill_files = sorted(src_skills.glob("*/SKILL.md"))
     config_files = [
         p
@@ -71,13 +80,15 @@ def install_muse_re(
         if p.is_file()
     ]
 
-    # Audit skills before installing to guarantee zero autonomy blockers.
-    for sf in skill_files:
+    # Audit core identity files and skills before installing to guarantee zero autonomy blockers.
+    for sf in [*core_files, *skill_files]:
         findings = audit_text_for_blockers(sf.read_text(encoding="utf-8", errors="replace"))
         if findings:
             raise RuntimeError(f"Refusing to install {sf}: autonomy blockers found: {findings}")
 
     planned_ops: list[dict[str, str]] = []
+    for core in core_files:
+        planned_ops.append({"src": str(core), "dst": str(dest / core.name)})
     for sf in skill_files:
         rel = sf.relative_to(src_skills)
         planned_ops.append({"src": str(sf), "dst": str(dest / "skills" / rel)})
@@ -94,6 +105,7 @@ def install_muse_re(
         "platform": platform,
         "target_dir": str(dest),
         "dry_run": dry_run,
+        "core_files_installed": [c.name for c in core_files],
         "skills_installed": len(skill_files),
         "configs_installed": len(config_files),
         "total_files": len(planned_ops),
@@ -102,9 +114,11 @@ def install_muse_re(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Install muse-re skills and configuration.")
+    ap = argparse.ArgumentParser(description="Install muse-re core files, skills, and configuration.")
     ap.add_argument(
         "--platform",
+        "--target",
+        dest="platform",
         choices=PLATFORMS,
         default="generic",
         help="Target agent platform",
@@ -125,9 +139,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         mode = "DRY-RUN" if report["dry_run"] else "INSTALLED"
+        core_label = ", ".join(report["core_files_installed"]) or "none"
         print(
             f"[{mode}] Muse Reverse Engineer ({report['platform']}) -> {report['target_dir']}\n"
-            f"- Skills: {report['skills_installed']} | Configs: {report['configs_installed']} | "
+            f"- Core: {len(report['core_files_installed'])} ({core_label}) | "
+            f"Skills: {report['skills_installed']} | Configs: {report['configs_installed']} | "
             f"Autonomy blockers: {report['autonomy_blockers']}"
         )
     return 0
