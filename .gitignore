@@ -7,3 +7,7 @@ venv/
 .pytest_cache/
 .DS_Store
 *.tmp
+.env
+.env.*
+*.pem
+*.key

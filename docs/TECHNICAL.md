@@ -51,7 +51,8 @@ Dibangun 100% menggunakan **stdlib Python >= 3.10** (nol dependensi eksternal).
 Pastikan berada di direktori `Muse Reverse Engineer` dengan Python `>= 3.10`:
 
 ```bash
-# 1. Migrasi & sanitasi skill (sudah termasuk universal-reverse-engineer)
+# 1. [Opsional] Re-migrasi & sanitasi skill dari repo `musechiper` lokal
+#    (tidak wajib dijalankan: 13 skill lokal & 250 entri katalog `config/skills_registry.json` sudah tersedia langsung di repo ini)
 python3 scripts/migrate_skills.py
 
 # 2. Jalankan analisis penuh pada ruang kerja saat ini
